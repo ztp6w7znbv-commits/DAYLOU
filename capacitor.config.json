@@ -1,0 +1,6 @@
+{
+  "appId": "com.yourcompany.daylo",
+  "appName": "DAYLO",
+  "webDir": ".",
+  "bundledWebRuntime": false
+}

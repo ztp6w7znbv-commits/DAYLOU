@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09080d"><meta name="description" content="DAYLO — think less, do more. Your life, beautifully organized.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>DAYLO — Think Less. Do More.</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/daylo-192.png"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar"><a class="wordmark" href="#" data-view="home">daylo<span>.</span></a><div class="top-right"><button class="round-icon" id="search-open" aria-label="Search">⌕</button><button class="avatar" id="profile-shortcut" aria-label="Profile">C</button></div></header>
+  <main>
+    <section class="screen active" id="screen-home">
+      <div class="greeting"><div><div class="kicker" id="date-kicker">YOUR SPACE, YOUR PACE</div><h1 id="hello">Hey there<span>!</span></h1><p>Make room for what matters today.</p></div><button class="bell" id="notifications" aria-label="Notifications">♧<i></i></button></div>
+      <article class="ai-card"><div class="ai-top"><span class="ai-label"><b>✦</b> DAYLO DAILY BRIEF</span><span class="live-dot">● YOUR DAY</span></div><h2 id="brief-title">A fresh page.</h2><p id="brief-copy">Start with one meaningful thing. You can build momentum from there.</p><div class="brief-tags"><span id="brief-tasks">0 tasks today</span><span id="brief-habits">0 habits checked</span></div></article>
+      <div class="section-title"><div><div class="kicker">AT A GLANCE</div><h2>Your momentum</h2></div><span class="muted tiny" id="week-label">THIS WEEK</span></div>
+      <div class="stats-grid">
+        <article class="stat-card wide"><div class="stat-main"><strong id="task-total">0</strong><div><b>Current tasks</b><small id="task-sub">Ready when you are</small></div></div><div class="mini-list" id="mini-task-list"></div><div class="stat-glow"></div></article>
+        <article class="stat-card"><strong id="progress-total">0</strong><b>In progress</b><small>Tasks to focus on</small><div class="mini-progress"><i id="mini-progress-fill"></i></div></article>
+        <article class="stat-card"><strong id="completed-total">0</strong><b>Completed</b><small>This week</small><span class="stat-spark">↗</span></article>
+      </div>
+      <div class="section-title next-title"><div><div class="kicker">COMING UP</div><h2>Next on your day</h2></div><button class="plain-link" data-view="planner">View planner ↗</button></div>
+      <div class="upcoming-list" id="upcoming-list"></div>
+      <div class="section-title"><div><div class="kicker">YOUR PERSONAL SYSTEM</div><h2>Keep your rhythm</h2></div><button class="plain-link" data-view="habits">All habits ↗</button></div>
+      <div class="habit-preview" id="home-habits"></div>
+    </section>
+
+    <section class="screen" id="screen-planner">
+      <div class="page-head"><div class="kicker">MAKE TIME FOR WHAT MATTERS</div><h1>Planner<span>.</span></h1><p>Your time, with a little more intention.</p></div>
+      <div class="calendar-strip" id="calendar-strip"></div>
+      <div class="timeline-head"><div><div class="kicker">YOUR SCHEDULE</div><h2 id="selected-date-label">Today</h2></div><button class="small-add" id="planner-add">＋ Add event</button></div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <section class="screen" id="screen-projects">
+      <div class="page-head"><div class="kicker">BIG IDEAS, SMALL STEPS</div><h1>Projects<span>.</span></h1><p>Everything you're working towards, in one place.</p></div>
+      <div class="project-summary"><div><span class="kicker">IN MOTION</span><strong id="project-count">0 projects</strong><small>Keep moving forward.</small></div><div class="project-orbit">✳</div></div>
+      <div class="section-title"><div><div class="kicker">YOUR WORKSPACE</div><h2>All projects</h2></div><button class="plain-link" id="project-add">＋ New project</button></div>
+      <div class="projects-grid" id="projects-list"></div>
+      <div class="section-title notes-heading"><div><div class="kicker">THOUGHTS & IDEAS</div><h2>Quick notes</h2></div><button class="plain-link" id="note-add">＋ New note</button></div>
+      <div class="notes-list" id="notes-list"></div>
+    </section>
+
+    <section class="screen" id="screen-habits">
+      <div class="page-head"><div class="kicker">THE LITTLE THINGS ADD UP</div><h1>Habits<span>.</span></h1><p>Build a routine that feels like you.</p></div>
+      <div class="habit-hero"><div><div class="kicker">TODAY'S CHECK-INS</div><strong id="habit-score">0 / 0</strong><small>Every check-in is a promise kept.</small></div><div class="habit-flower">✳</div></div>
+      <div class="section-title"><div><div class="kicker">YOUR DAILY RHYTHM</div><h2>Show up for yourself</h2></div><button class="plain-link" id="habit-add">＋ New habit</button></div>
+      <div class="habits-list" id="habits-list"></div>
+      <div class="section-title"><div><div class="kicker">THINK LONG TERM</div><h2>Your goals</h2></div><button class="plain-link" id="goal-add">＋ Add goal</button></div>
+      <div class="goals-list" id="goals-list"></div>
+    </section>
+
+    <section class="screen" id="screen-profile">
+      <div class="page-head"><div class="kicker">YOUR SPACE</div><h1>Profile<span>.</span></h1><p>Make DAYLO feel like yours.</p></div>
+      <div class="profile-hero"><div class="profile-avatar" id="profile-avatar">C</div><div><h2 id="profile-name">Christian</h2><p>Building a life with intention.</p></div><button class="plain-link" id="edit-profile">Edit</button></div>
+      <div class="profile-metrics"><div><strong id="metric-done">0</strong><small>Tasks done</small></div><div><strong id="metric-habits">0</strong><small>Habits</small></div><div><strong id="metric-projects">0</strong><small>Projects</small></div></div>
+      <div class="account-card"><div><div class="kicker">YOUR DAYLO ACCOUNT</div><b id="account-status">Not signed in</b><small id="account-detail">Verify your email or phone to secure your account.</small></div><button class="small-add" id="account-open">Sign in / Create account</button></div>
+      <div class="contact-manager hidden" id="contact-manager"><div class="contact-row"><span class="contact-symbol">✉</span><div><b>Email</b><small id="email-status">Not linked</small></div><button class="plain-link" data-manage-contact="email">Add / change</button></div><div class="contact-row"><span class="contact-symbol">▣</span><div><b>Phone</b><small id="phone-status">Not linked</small></div><button class="plain-link" data-manage-contact="sms">Add / change</button></div><button class="signout-link" id="account-signout">Sign out</button></div><div class="settings-block"><div class="kicker">PREFERENCES</div><button class="setting" id="theme-toggle"><span class="setting-icon">◐</span><span><b>Appearance</b><small id="theme-name">Dark mode</small></span><i>›</i></button><button class="setting" id="export-data"><span class="setting-icon">↥</span><span><b>Export your data</b><small>Download a personal backup</small></span><i>›</i></button><button class="setting" id="import-data"><span class="setting-icon">↧</span><span><b>Restore a backup</b><small>Import your saved DAYLO data</small></span><i>›</i></button><button class="setting" id="reset-data"><span class="setting-icon">↺</span><span><b>Reset DAYLO</b><small>Clear locally stored information</small></span><i>›</i></button></div>
+      <div class="brand-footer">daylo<span>.</span><small>THINK LESS. DO MORE.</small><small>DAYLO Studio · Version 3.2</small></div><input type="file" id="import-file" accept="application/json" hidden>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-item active" data-view="home"><span>⌂</span>Home</button><button class="nav-item" data-view="planner"><span>▦</span>Planner</button><button class="nav-item" data-view="projects"><span>▱</span>Projects</button><button class="nav-item" data-view="habits"><span>◌</span>Habits</button><button class="nav-item" data-view="profile"><span>♙</span>Profile</button>
+  </nav>
+  <button class="fab" id="quick-add" aria-label="Create something">＋</button>
+</div>
+
+<div class="modal hidden" id="task-modal" role="dialog" aria-modal="true"><div class="modal-panel"><div class="modal-head"><div><div class="kicker">MAKE IT HAPPEN</div><h2 id="task-modal-title">New task</h2></div><button class="close" data-close="task-modal">×</button></div><form id="task-form"><label>Task name<input id="task-name" required maxlength="100" placeholder="What needs your attention?"></label><div class="form-row"><label>Date<input type="date" id="task-date" required></label><label>Time<select id="task-time"><option value="">Anytime</option><option>07:00</option><option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option></select></label></div><label>Category<select id="task-category"><option>Personal</option><option>Work</option><option>Health</option><option>Study</option><option>Home</option></select></label><label>Priority<select id="task-priority"><option value="normal">Normal</option><option value="high">High</option><option value="low">Low</option></select></label><button class="primary-btn" type="submit">Save task</button></form></div></div>
+<div class="modal hidden" id="project-modal" role="dialog" aria-modal="true"><div class="modal-panel"><div class="modal-head"><div><div class="kicker">MAKE SOMETHING HAPPEN</div><h2>New project</h2></div><button class="close" data-close="project-modal">×</button></div><form id="project-form"><label>Project name<input id="project-name" required maxlength="60" placeholder="e.g. Launch my brand"></label><label>Short description<input id="project-description" maxlength="100" placeholder="What is this project about?"></label><label>Accent<select id="project-color"><option value="violet">Violet</option><option value="pink">Pink</option><option value="blue">Blue</option><option value="green">Green</option></select></label><button class="primary-btn">Create project</button></form></div></div>
+<div class="modal hidden" id="habit-modal" role="dialog" aria-modal="true"><div class="modal-panel"><div class="modal-head"><div><div class="kicker">BUILD YOUR RHYTHM</div><h2>New habit</h2></div><button class="close" data-close="habit-modal">×</button></div><form id="habit-form"><label>Habit name<input id="habit-name" required maxlength="50" placeholder="e.g. Read for 10 minutes"></label><label>Icon<select id="habit-icon"><option>💧</option><option>📖</option><option>🧘</option><option>🏃</option><option>🌙</option><option>✍️</option><option>☀️</option><option>🎯</option><option>🌱</option></select></label><button class="primary-btn">Add habit</button></form></div></div>
+<div class="modal hidden" id="note-modal" role="dialog" aria-modal="true"><div class="modal-panel"><div class="modal-head"><div><div class="kicker">GET IT OUT OF YOUR HEAD</div><h2>Quick note</h2></div><button class="close" data-close="note-modal">×</button></div><form id="note-form"><label>Title<input id="note-title" required maxlength="60" placeholder="A thought to keep"></label><label>Your note<textarea id="note-body" rows="4" placeholder="Write it down…"></textarea></label><button class="primary-btn">Save note</button></form></div></div>
+<div class="modal hidden" id="goal-modal" role="dialog" aria-modal="true"><div class="modal-panel"><div class="modal-head"><div><div class="kicker">AIM FOR SOMETHING</div><h2>New goal</h2></div><button class="close" data-close="goal-modal">×</button></div><form id="goal-form"><label>Goal<input id="goal-name" required maxlength="80" placeholder="What do you want to achieve?"></label><button class="primary-btn">Add goal</button></form></div></div>
+<div class="modal hidden" id="profile-modal" role="dialog" aria-modal="true"><div class="modal-panel"><div class="modal-head"><div><div class="kicker">MAKE IT PERSONAL</div><h2>Your name</h2></div><button class="close" data-close="profile-modal">×</button></div><form id="profile-form"><label>What should DAYLO call you?<input id="profile-input" maxlength="30" placeholder="Your name"></label><button class="primary-btn">Save profile</button></form></div></div>
+<div class="modal hidden" id="search-modal" role="dialog" aria-modal="true"><div class="modal-panel"><div class="modal-head"><div><div class="kicker">FIND YOUR FOCUS</div><h2>Search DAYLO</h2></div><button class="close" data-close="search-modal">×</button></div><input class="search-input" id="search-input" placeholder="Search tasks, projects and notes…"><div id="search-results" class="search-results"></div></div></div>
+<div class="modal hidden" id="auth-modal" role="dialog" aria-modal="true"><div class="modal-panel"><div class="modal-head"><div><div class="kicker">YOUR LIFE, SAFELY IN SYNC</div><h2 id="auth-title">Welcome to DAYLO</h2></div><button class="close" data-close="auth-modal">×</button></div><div id="auth-step-contact"><p class="auth-intro">Sign in or create an account. Choose where you'd like us to send your one-time verification code.</p><div class="auth-tabs"><button type="button" class="auth-tab active" data-channel="email">✉ Email</button><button type="button" class="auth-tab" data-channel="sms">▣ SMS</button></div><form id="auth-request-form"><label id="auth-destination-label">Email address<input id="auth-destination" type="email" autocomplete="email" required placeholder="you@example.com"></label><label>Your name <span class="muted">(optional for new accounts)</span><input id="auth-name" maxlength="40" autocomplete="name" placeholder="Your name"></label><button class="primary-btn" id="auth-send" type="submit">Send verification code</button></form><p class="auth-footnote">A code expires after 10 minutes. Standard SMS charges may apply.</p></div><div id="auth-step-code" class="hidden"><p class="auth-intro" id="auth-sent-to">We sent a code to your contact.</p><form id="auth-verify-form"><label>6-digit verification code<input id="auth-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required placeholder="000000"></label><button class="primary-btn" type="submit">Verify & continue</button></form><div class="auth-actions"><button class="plain-link" id="auth-resend" type="button">Resend code</button><button class="plain-link" id="auth-change" type="button">Change contact</button></div><p class="auth-footnote" id="auth-countdown">You can request another code shortly.</p></div><div id="auth-message" class="auth-message" role="status" aria-live="polite"></div></div></div>
+
+<div class="modal hidden" id="account-manage-modal" role="dialog" aria-modal="true"><div class="modal-panel"><div class="modal-head"><div><div class="kicker">ACCOUNT SECURITY</div><h2 id="manage-title">Manage contacts</h2></div><button class="close" data-close="account-manage-modal">×</button></div>
+  <div id="manage-reauth"><p class="auth-intro">First, confirm it's you using an email or phone number already verified on this account.</p><label>Verify using<select id="reauth-channel"></select></label><button class="primary-btn" id="reauth-send">Send security code</button><label>Security code<input id="reauth-code" inputmode="numeric" maxlength="6" placeholder="6-digit code"></label><button class="primary-btn" id="reauth-verify">Confirm identity</button></div>
+  <div id="manage-link" class="hidden"><p class="auth-intro">Add or replace a contact. DAYLO will verify the new address or number before saving it.</p><div class="auth-tabs"><button type="button" class="auth-tab active" data-link-channel="email">✉ Email</button><button type="button" class="auth-tab" data-link-channel="sms">▣ SMS</button></div><label id="link-destination-label">New email<input id="link-destination" type="email" placeholder="you@example.com"></label><button class="primary-btn" id="link-send">Send verification code</button><label>Verification code<input id="link-code" inputmode="numeric" maxlength="6" placeholder="6-digit code"></label><button class="primary-btn" id="link-verify">Verify & save contact</button></div>
+  <p class="auth-message" id="manage-message" role="status" aria-live="polite"></p>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
